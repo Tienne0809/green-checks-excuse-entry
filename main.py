@@ -9,15 +9,23 @@ reads /output/entry.txt. Locally, MAKEFUN_OUTPUT_DIR defaults to ./out.
 
 import os
 
-ENTRY = "Judge, the checks are green because they test my memory of the app, and my memory has no bugs."
+_OPENING = "Judge, the checks are green because they test my memory of the app, "
+_CLOSING = "and my memory has no bugs."
+
+
+def assemble_entry() -> str:
+    return "".join((_OPENING, _CLOSING))
+
+
+def write_entry(path: str, text: str) -> None:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
 
 
 def main() -> None:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "out")
     os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(ENTRY)
+    write_entry(os.path.join(out_dir, "entry.txt"), assemble_entry())
 
 
 if __name__ == "__main__":
